@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function Emp(id, name){
+            this.id=id;
+            this.name=name;
+        }
+        function Permenant(id, name){
+            Emp.call(this, id, name);
+        }
+        // document.writeln(new Permenant(101,"John").name);
+        console.log(new Permenant(101,"John").name);
+
+        function student(id, name){
+            this.id=id;
+            this.name=name;
+        }
+        function student2(id, name){
+            student.call(this, id, name);
+        }
+        function student3(id, name){
+            student.call(this, id, name);
+        }
+        let  obj=new student2(101,"Raj");
+        let obj2=new student3(102,"Jay");
+        console.log(obj);
+        console.log(obj2)
+
+        let arr=[1,2,3,4];
+        let max=Math.max.apply(null, arr);
+        console.log("maximum:"+max);
+
+        let arr1=[1,2,3,4];
+        let arr2=[5,6,7,8];
+        arr1.push.apply(arr1, arr2);
+        console.log("Merge array:",arr1);
+
+
+        let arr3=[1,2,3,4];
+        let arr4=["Raj","Jay","Guddu"];
+        arr3.push.apply(arr3, arr4);
+        console.log("Merge array:"+arr3);
+
+
+        function multiply(a,b){
+            return a*b;
+        }
+        const double=multiply.bind(null,2);
+        console.log("Multiplicaton:",double(4));
+
+        const person={
+            firstName:"John",
+            lastName:"Nilsen",
+            fullName:function(){
+                return this.firstName+" "+this.lastName;
+            }
+        };
+        let print=person.fullName();
+        console.log(print);
+        const member={
+            firstName:"Hege",
+            lastName:"Nilsen"
+        };
+        let fullName=person.fullName.bind(member);
+        console.log(fullName());
+
+    </script>
+</body>
+</html>

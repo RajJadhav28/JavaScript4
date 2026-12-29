@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // using new keyword
+        function Person(name, age, city){
+            this.name=name;
+            this.age=age;
+            this.city=city;
+        }
+        let person1=new Person('Evan',30,'Paris');
+        let person2=new Person('Anupam',32,'Delhi');
+        console.log(person1);
+
+        //js mutalble objects
+        let person={
+            name:'Aman',
+            age:33,
+            city:'Delhi'
+        };
+        person.age=31;
+        person.email='aman@email.com';
+        delete person.city;
+
+        console.log(person);
+
+        const people={
+            printInfo:function(){
+                console.log(`My fullName is ${this.Fname}.Am I Alive? ${this.isalive}`);
+            }
+        };
+        const name=Object.create(people);
+        name.Fname="Robert";
+        name.isalive=true;
+        name.printInfo();
+    </script>
+</body>
+</html>

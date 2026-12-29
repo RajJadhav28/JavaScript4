@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function greet(name){
+            console.log("Hello"+name+".");
+        }
+        greet("Barack");
+
+        const x=function(a,b){
+            return a*b
+        };
+        let z=x(4,8);
+        console.log(z);
+
+        function introduce(city, country){
+            console.log(this.name+" from "+city+","+ country);
+        }
+        const person={
+            name:"Taylor swift"
+        };
+        introduce.apply(person,["Newyork","usa"]);
+
+        function introduce(city, country){
+            console.log(this.name+" from "+city+" ,"+country);
+        }
+        const person1={
+            name:'Taylor swift'
+        };
+        introduce.apply(person,["newyork","usa"]);
+
+        function greet(){
+            console.log("Hi "+this.name);
+        }
+
+        const person2={
+            name:"Tom"
+        };
+        const greetClare= greet.bind(person2);
+
+        function sum(...numbers){
+            let total=0;
+            for(let num of numbers){
+                total+=num;
+            }
+            return total;
+        }
+        console.log(sum(1,2));
+        console.log()
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function hello(){
+            console.log("hello");
+            console.log("mello");
+        }
+        // setTimeout(hello, 4000);
+
+        setTimeout(()=>{
+            console.log("hello");
+        }, 4000);
+        hello();
+
+        function sum(a,b){
+            console.log("Sum:",a+b);
+        }
+        // sum(10,20);
+        function calculator(a,b, sum){
+            sum(a,b);
+        }
+        // calculator(1,2,sum);
+
+        calculator(1,2,(a,b)=>{
+            console.log("sum1:",a+b);
+        });
+
+        const hello1=()=>{
+            console.log("hello1");
+        }
+        setTimeout(hello1, 3000);
+
+        function getData(dataId){
+            console.log("data:"+dataId);
+        }
+        getData(1);
+
+        function getData(dataId){
+            setTimeout(()=>{
+                console.log("data:", dataId)
+            }, 2000);
+        }
+        getData(1);
+
+    </script>
+</body>
+</html>

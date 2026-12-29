@@ -1,0 +1,51 @@
+.demo-btn {
+    padding: 10px 20px;
+    background-color: royalblue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.demo-btn:hover {
+    background-color: darkblue;
+}
+.demo-btn:active {
+    transform: scale(0.97);
+}
+
+.demo-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 200px;
+}
+.demo-list li {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.demo-list li:first-child {
+    color: red;
+    font-weight: bold;
+}
+.demo-list li:last-child {
+    color: green;
+    font-weight: bold;
+}
+.demo-list li:nth-child(even) {
+    background-color: #f0f0f0;
+}
+
+.demo-h::before {
+    content: "▶ ";
+    color: royalblue;
+}
+
+.demo-p::first-letter {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: crimson;
+}
